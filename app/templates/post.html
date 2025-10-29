@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <!-- Заголовок поста -->
+    <h1 class="my-5">{{ post.title }}</h1>
+
+    <!-- Информация об авторе и дате -->
+    <div class="card-footer text-muted mb-3">
+        Опубликовано {{ post.date.strftime('%d.%m.%Y') }}.
+        Автор: {{ post.author }}
+    </div>
+
+    <!-- Изображение поста -->
+    <img class="card-img-top mb-4" src="{{ url_for('static', filename='images/' + post.image_id) }}" alt="Post image">
+
+    <!-- Текст поста -->
+    <p class="lead">{{ post.text }}</p>
+
+    <!-- Форма для комментариев -->
+    <h3 class="my-4">Оставьте комментарий</h3>
+    <form method="POST" action="">
+        <div class="form-group">
+            <textarea class="form-control" name="comment" rows="3" placeholder="Ваш комментарий..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Отправить</button>
+    </form>
+
+    <!-- Список комментариев -->
+    <h3 class="my-4">Комментарии</h3>
+    {% if post.comments %}
+        {% for comment in post.comments %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">{{ comment.author }}</h5>
+                    <p class="card-text">{{ comment.text }}</p>
+                    <!-- Ответы на комментарий -->
+                    {% if comment.replies %}
+                        <h6 class="mt-3">Ответы:</h6>
+                        {% for reply in comment.replies %}
+                            <div class="card mt-2 bg-light">
+                                <div class="card-body">
+                                    <h6 class="card-title">{{ reply.author }}</h6>
+                                    <p class="card-text">{{ reply.text }}</p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Комментариев пока нет.</p>
+    {% endif %}
+{% endblock %}
